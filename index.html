@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini AI Chat</title>
+<style>
+body {
+  font-family: Arial;
+  background: #343541;
+  color: white;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#chat {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 70%;
+}
+
+.user {
+  background: #2a2b32;
+  align-self: flex-end;
+}
+
+.ai {
+  background: #444654;
+  align-self: flex-start;
+}
+
+#inputArea {
+  display: flex;
+  padding: 10px;
+  background: #202123;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  margin-left: 10px;
+  padding: 10px;
+  border: none;
+  background: #10a37f;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+  <input id="userInput" placeholder="Type a message..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    const response = fakeAI(text);
+    addMessage(response, "ai");
+  }, 500);
+}
+
+function addMessage(text, type) {
+  const chat = document.getElementById("chat");
+  const msg = document.createElement("div");
+  msg.className = "message " + type;
+  msg.innerText = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function fakeAI(input) {
+  input = input.toLowerCase();
+
+  if (input.includes("hello")) return "Hey there 😎";
+  if (input.includes("how are you")) return "I'm just code, but I'm running perfectly.";
+  if (input.includes("your name")) return "I'm your custom AI.";
+  if (input.includes("bye")) return "See you later 👋";
+
+  return "Interesting... tell me more.";
+}
+</script>
+
+</body>
+</html>
